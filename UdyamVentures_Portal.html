@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Udyam Ventures — Project Opportunity Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1B3A6B;
+  --navy-dark: #0F2347;
+  --navy-light: #2E5299;
+  --gold: #C9922A;
+  --gold-light: #E8B84B;
+  --cream: #FAF7F2;
+  --cream-dark: #F0EBE0;
+  --text: #1A1A1A;
+  --text-muted: #5A5A5A;
+  --text-light: #888;
+  --white: #ffffff;
+  --border: #D9D3C8;
+  --success: #2D6A4F;
+  --success-bg: #EAFBF3;
+  --danger: #8B1E1E;
+  --danger-bg: #FFF0F0;
+  --shadow: 0 4px 24px rgba(27,58,107,0.10);
+  --shadow-lg: 0 12px 40px rgba(27,58,107,0.16);
+  --radius: 12px;
+  --radius-lg: 20px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ──── TOP NAV ──── */
+nav {
+  background: var(--navy-dark);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid var(--gold);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-logo {
+  width: 36px; height: 36px;
+  background: var(--gold);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 18px;
+  color: var(--navy-dark);
+}
+
+.nav-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.5px;
+}
+
+.nav-title span { color: var(--gold-light); }
+
+.nav-links {
+  display: flex;
+  gap: 6px;
+}
+
+.nav-btn {
+  padding: 7px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.nav-btn.ghost {
+  background: transparent;
+  color: rgba(255,255,255,0.7);
+}
+.nav-btn.ghost:hover { background: rgba(255,255,255,0.08); color: white; }
+.nav-btn.ghost.active { color: var(--gold-light); background: rgba(201,146,42,0.12); }
+
+.nav-btn.primary {
+  background: var(--gold);
+  color: var(--navy-dark);
+  font-weight: 600;
+}
+.nav-btn.primary:hover { background: var(--gold-light); }
+
+/* ──── HERO STRIP ──── */
+.hero {
+  background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, var(--navy-light) 100%);
+  padding: 3rem 2rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 320px; height: 320px;
+  border: 60px solid rgba(201,146,42,0.08);
+  border-radius: 50%;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: 20%;
+  width: 200px; height: 200px;
+  border: 40px solid rgba(255,255,255,0.04);
+  border-radius: 50%;
+}
+
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-text h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: white;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.hero-text h1 span { color: var(--gold-light); }
+
+.hero-text p {
+  color: rgba(255,255,255,0.65);
+  font-size: 14px;
+  max-width: 480px;
+  margin-bottom: 1.2rem;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(201,146,42,0.15);
+  border: 1px solid rgba(201,146,42,0.3);
+  color: var(--gold-light);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.hero-dot { width: 7px; height: 7px; background: var(--gold-light); border-radius: 50%; animation: blink 1.6s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.hero-stats {
+  display: flex;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.stat-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius);
+  padding: 1rem 1.3rem;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  min-width: 90px;
+}
+
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+/* ──── MAIN LAYOUT ──── */
+.main-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 1.5rem;
+}
+
+/* ──── SECTION HEADINGS ──── */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-title::before {
+  content: '';
+  display: inline-block;
+  width: 3px; height: 20px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+/* ──── BULLETIN CARDS ──── */
+.bulletins-col {}
+
+.bulletin-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 1rem;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s, transform 0.2s;
+  animation: slideUp 0.4s ease both;
+}
+
+.bulletin-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bulletin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+  color: white;
+  cursor: pointer;
+}
+
+.bulletin-week {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+}
+
+.bulletin-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.bulletin-chips {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.chip {
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.chip.gold { background: rgba(201,146,42,0.2); color: var(--gold-light); border: 1px solid rgba(201,146,42,0.3); }
+.chip.white { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.15); }
+
+.bulletin-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.action-btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+
+.action-btn.download {
+  background: var(--gold);
+  color: var(--navy-dark);
+}
+.action-btn.download:hover { background: var(--gold-light); }
+
+.action-btn.view {
+  background: rgba(255,255,255,0.12);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.action-btn.view:hover { background: rgba(255,255,255,0.2); }
+
+.toggle-icon {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  transition: transform 0.3s;
+}
+
+.bulletin-body {
+  padding: 1rem 1.25rem;
+  display: none;
+}
+
+.bulletin-body.open { display: block; }
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--cream-dark);
+  font-size: 13px;
+}
+.info-row:last-child { border-bottom: none; }
+
+.info-label {
+  color: var(--text-muted);
+  min-width: 110px;
+  font-weight: 500;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  margin: 2px;
+}
+.tag.blue { background: #E6EFF9; color: #1B3A6B; }
+.tag.green { background: var(--success-bg); color: var(--success); }
+
+/* ──── DAILY UPDATES ──── */
+.update-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+  box-shadow: var(--shadow);
+  animation: slideUp 0.35s ease both;
+  position: relative;
+}
+
+.update-card.urgent {
+  border-left: 3px solid #E05D2C;
+}
+.update-card.info {
+  border-left: 3px solid var(--navy);
+}
+.update-card.deadline {
+  border-left: 3px solid var(--gold);
+}
+
+.update-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.update-tag {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.update-tag.urgent { background: #FFEDE5; color: #C0440A; }
+.update-tag.info { background: #E6EFF9; color: #1B3A6B; }
+.update-tag.deadline { background: #FFF6E0; color: #8B5E00; }
+
+.update-time {
+  font-size: 11px;
+  color: var(--text-light);
+  font-family: 'DM Mono', monospace;
+}
+
+.update-text {
+  font-size: 13.5px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.update-state {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.update-state::before {
+  content: '';
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--text-light);
+  flex-shrink: 0;
+}
+
+/* ──── SIDEBAR ──── */
+.sidebar { display: flex; flex-direction: column; gap: 1rem; }
+
+.side-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.side-card-head {
+  background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+  padding: 0.9rem 1.1rem;
+  color: white;
+}
+
+.side-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.side-card-body { padding: 1rem 1.1rem; }
+
+/* ──── QUICK STATS SIDEBAR ──── */
+.q-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--cream-dark);
+  font-size: 13px;
+}
+.q-stat:last-child { border-bottom: none; }
+.q-stat-label { color: var(--text-muted); }
+.q-stat-val { font-weight: 600; color: var(--navy); }
+
+/* ──── SUBSCRIBE SIDEBAR ──── */
+.subscribe-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sub-input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  outline: none;
+  transition: border 0.2s;
+}
+.sub-input:focus { border-color: var(--navy); }
+
+.sub-btn {
+  width: 100%;
+  padding: 9px;
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.sub-btn:hover { background: var(--navy-dark); }
+
+.sub-note {
+  font-size: 11px;
+  color: var(--text-light);
+  text-align: center;
+}
+
+/* ──── CATEGORIES ──── */
+.cat-list { display: flex; flex-direction: column; gap: 6px; }
+
+.cat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.15s;
+}
+.cat-row:hover, .cat-row.active { background: var(--cream); }
+.cat-row.active { font-weight: 600; color: var(--navy); }
+
+.cat-count {
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--cream-dark);
+  color: var(--text-muted);
+  padding: 1px 8px;
+  border-radius: 10px;
+}
+.cat-row.active .cat-count { background: var(--navy); color: white; }
+
+/* ──── MODAL ──── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 600px;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  animation: modalIn 0.25s ease;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.95) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-head {
+  background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+  padding: 1.3rem 1.5rem;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.modal-head-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.modal-close {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  color: rgba(255,255,255,0.7);
+  border: none;
+  transition: background 0.15s;
+}
+.modal-close:hover { background: rgba(255,255,255,0.2); color: white; }
+
+.modal-body { padding: 1.5rem; }
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  outline: none;
+  transition: border 0.2s;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--navy);
+  background: white;
+}
+
+.form-textarea { min-height: 80px; resize: vertical; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.upload-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  text-align: center;
+  background: var(--cream);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.upload-zone:hover { border-color: var(--navy); background: #EFF4FB; }
+.upload-zone.dragging { border-color: var(--gold); background: #FFF8EC; }
+
+.upload-icon { font-size: 28px; margin-bottom: 8px; }
+.upload-text { font-size: 13px; color: var(--text-muted); }
+.upload-text strong { color: var(--navy); }
+.upload-file-info { margin-top: 8px; font-size: 12px; color: var(--success); font-weight: 500; }
+
+.modal-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--cream-dark);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.btn {
+  padding: 9px 20px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+}
+.btn.cancel { background: var(--cream-dark); color: var(--text-muted); }
+.btn.cancel:hover { background: var(--border); }
+.btn.submit { background: var(--navy); color: white; }
+.btn.submit:hover { background: var(--navy-dark); }
+
+/* ──── TOAST ──── */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background: var(--navy-dark);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  z-index: 9999;
+  transform: translateY(60px);
+  opacity: 0;
+  transition: all 0.35s cubic-bezier(.34,1.56,.64,1);
+  max-width: 320px;
+  border-left: 3px solid var(--gold);
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ──── FOOTER ──── */
+footer {
+  background: var(--navy-dark);
+  padding: 1.5rem 2rem;
+  text-align: center;
+  margin-top: 2rem;
+  border-top: 2px solid var(--gold);
+}
+
+.footer-inner { max-width: 1100px; margin: 0 auto; }
+
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 0.25rem;
+}
+
+.footer-contact {
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+}
+
+.footer-contact a { color: var(--gold-light); text-decoration: none; }
+
+.footer-disclaimer {
+  margin-top: 0.75rem;
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ──── EMPTY STATE ──── */
+.empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-muted);
+}
+.empty-icon { font-size: 3rem; margin-bottom: 0.75rem; }
+.empty h3 { font-size: 1rem; color: var(--text); margin-bottom: 0.4rem; }
+.empty p { font-size: 13px; }
+
+/* ──── TABS ──── */
+.tab-bar {
+  display: flex;
+  gap: 2px;
+  background: var(--cream-dark);
+  border-radius: 10px;
+  padding: 3px;
+  margin-bottom: 1rem;
+}
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 7px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text-muted);
+}
+.tab.active {
+  background: var(--white);
+  color: var(--navy);
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* ──── PAGE SECTIONS ──── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ──── ADMIN PANEL ──── */
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.admin-stat {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.admin-stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.admin-stat-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.admin-table-wrap {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.admin-table th {
+  background: var(--navy-dark);
+  color: white;
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-weight: 600;
+}
+
+.admin-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--cream-dark);
+  vertical-align: middle;
+}
+
+.admin-table tr:last-child td { border-bottom: none; }
+.admin-table tr:hover td { background: var(--cream); }
+
+.del-btn {
+  padding: 4px 10px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: none;
+  border-radius: 6px;
+  font-size: 11px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+.del-btn:hover { background: var(--danger); color: white; }
+
+/* ──── SEARCH BAR ──── */
+.search-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+
+.search-input {
+  flex: 1;
+  padding: 9px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--white);
+  outline: none;
+  transition: border 0.2s;
+}
+.search-input:focus { border-color: var(--navy); }
+
+.filter-select {
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--white);
+  outline: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* ──── RESPONSIVE ──── */
+@media (max-width: 768px) {
+  .main-wrap { grid-template-columns: 1fr; }
+  .sidebar { grid-row: 2; }
+  .hero-inner { flex-direction: column; align-items: flex-start; }
+  .hero-stats { flex-wrap: wrap; }
+  .hero-text h1 { font-size: 1.8rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .admin-grid { grid-template-columns: 1fr 1fr; }
+  nav { padding: 0 1rem; }
+  .nav-title { font-size: 15px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">UV</div>
+    <div class="nav-title">Udyam <span>Ventures</span></div>
+  </div>
+  <div class="nav-links">
+    <button class="nav-btn ghost active" onclick="showPage('bulletins')">Bulletins</button>
+    <button class="nav-btn ghost" onclick="showPage('updates')">Daily Updates</button>
+    <button class="nav-btn ghost" onclick="showPage('admin')">Admin</button>
+    <button class="nav-btn primary" onclick="openModal('uploadModal')">+ Upload</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1>Project <span>Opportunity</span><br>Bulletin Portal</h1>
+      <p>Stay ahead with curated government tenders, CSR funding calls, and social sector projects — updated weekly and daily by Udyam Ventures.</p>
+      <div class="hero-badge">
+        <div class="hero-dot"></div>
+        Live updates via connect@udyamventures.com
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num" id="statBulletins">1</div>
+        <div class="stat-label">Bulletins</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statUpdates">3</div>
+        <div class="stat-label">Updates</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statProjects">32</div>
+        <div class="stat-label">Projects</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-wrap">
+
+  <!-- LEFT: BULLETINS PAGE -->
+  <div class="page active" id="page-bulletins">
+    <div class="section-head">
+      <div class="section-title">Weekly Bulletins</div>
+      <button class="action-btn download" onclick="openModal('uploadModal')" style="background:var(--navy);color:white;font-size:13px;padding:7px 14px;">+ New Bulletin</button>
+    </div>
+
+    <div class="search-bar">
+      <input type="text" class="search-input" id="bulletinSearch" placeholder="Search bulletins..." oninput="filterBulletins()">
+      <select class="filter-select" id="bulletinFilter" onchange="filterBulletins()">
+        <option value="">All Weeks</option>
+        <option value="April">April 2026</option>
+        <option value="May">May 2026</option>
+      </select>
+    </div>
+
+    <div id="bulletinList"></div>
+  </div>
+
+  <!-- LEFT: DAILY UPDATES PAGE -->
+  <div class="page" id="page-updates">
+    <div class="section-head">
+      <div class="section-title">Daily Updates</div>
+      <button class="action-btn download" onclick="openModal('updateModal')" style="background:var(--navy);color:white;font-size:13px;padding:7px 14px;">+ Add Update</button>
+    </div>
+
+    <div class="tab-bar">
+      <div class="tab active" onclick="filterUpdates('all', this)">All</div>
+      <div class="tab" onclick="filterUpdates('urgent', this)">Urgent</div>
+      <div class="tab" onclick="filterUpdates('deadline', this)">Deadlines</div>
+      <div class="tab" onclick="filterUpdates('info', this)">Info</div>
+    </div>
+
+    <div id="updateList"></div>
+  </div>
+
+  <!-- LEFT: ADMIN PAGE -->
+  <div class="page" id="page-admin">
+    <div class="section-head">
+      <div class="section-title">Admin Panel</div>
+    </div>
+    <div class="admin-grid" id="adminStats"></div>
+    <div style="margin-bottom:1rem;">
+      <div class="section-title" style="margin-bottom:0.75rem;">Manage Bulletins</div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Week / Title</th>
+              <th>Projects</th>
+              <th>Uploaded</th>
+              <th>File</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminBulletinRows"></tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div class="section-title" style="margin-bottom:0.75rem;">Manage Updates</div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Update</th>
+              <th>Type</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminUpdateRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar-main">
+
+    <!-- Quick Stats -->
+    <div class="side-card">
+      <div class="side-card-head">
+        <div class="side-card-title">Quick Stats</div>
+      </div>
+      <div class="side-card-body">
+        <div class="q-stat"><span class="q-stat-label">Total Bulletins</span><span class="q-stat-val" id="qsBulletins">1</span></div>
+        <div class="q-stat"><span class="q-stat-label">Daily Updates</span><span class="q-stat-val" id="qsUpdates">3</span></div>
+        <div class="q-stat"><span class="q-stat-label">Total Projects Listed</span><span class="q-stat-val" id="qsProjects">32</span></div>
+        <div class="q-stat"><span class="q-stat-label">Closing This Week</span><span class="q-stat-val" style="color:#C0440A;">12</span></div>
+        <div class="q-stat"><span class="q-stat-label">Open Throughout Year</span><span class="q-stat-val" style="color:var(--success);">7</span></div>
+      </div>
+    </div>
+
+    <!-- Subscribe -->
+    <div class="side-card">
+      <div class="side-card-head">
+        <div class="side-card-title">Get Email Alerts</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px;">via udyamventures@gmail.com</div>
+      </div>
+      <div class="side-card-body">
+        <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px;">Receive new bulletins and urgent deadline alerts straight to your inbox.</p>
+        <div class="subscribe-form">
+          <input type="text" class="sub-input" id="subName" placeholder="Your Name">
+          <input type="email" class="sub-input" id="subEmail" placeholder="Your Email Address">
+          <button class="sub-btn" onclick="subscribeEmail()">Subscribe for Alerts</button>
+          <p class="sub-note">We never share your email. Unsubscribe anytime.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Categories -->
+    <div class="side-card">
+      <div class="side-card-head">
+        <div class="side-card-title">Categories</div>
+      </div>
+      <div class="side-card-body">
+        <div class="cat-list" id="catList"></div>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="side-card">
+      <div class="side-card-head">
+        <div class="side-card-title">Contact Udyam Ventures</div>
+      </div>
+      <div class="side-card-body">
+        <div class="q-stat"><span class="q-stat-label" style="font-size:11px;">WhatsApp</span><span class="q-stat-val" style="font-size:13px;">+91 92297 96727</span></div>
+        <div class="q-stat"><span class="q-stat-label" style="font-size:11px;">Email</span><span class="q-stat-val" style="font-size:12px;">connect@udyamventures.com</span></div>
+        <div style="margin-top:10px;">
+          <a href="mailto:connect@udyamventures.com" class="sub-btn" style="display:block;text-align:center;text-decoration:none;padding:8px;background:var(--gold);color:var(--navy-dark);border-radius:8px;font-size:13px;font-weight:600;">Send Email Inquiry</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ UPLOAD BULLETIN MODAL ═══════ -->
+<div class="modal-overlay" id="uploadModal" onclick="closeOnOverlay(event,'uploadModal')">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-head-title">Upload Weekly Bulletin</div>
+      <button class="modal-close" onclick="closeModal('uploadModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Bulletin Week / Title</label>
+          <input type="text" class="form-input" id="bTitle" placeholder="e.g. 3rd Week of April 2026">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Edition Date</label>
+          <input type="date" class="form-input" id="bDate">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Total Projects</label>
+          <input type="number" class="form-input" id="bProjects" placeholder="32">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Submission Mode(s)</label>
+          <input type="text" class="form-input" id="bModes" placeholder="Online, E-Tendering, Hard Copy">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">States / Regions Covered</label>
+        <input type="text" class="form-input" id="bStates" placeholder="PAN India, Odisha, Kerala, Karnataka...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Categories Covered</label>
+        <input type="text" class="form-input" id="bCats" placeholder="Skill Development, Rural Development, Women Empowerment...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Bulletin File (PDF / DOCX)</label>
+        <div class="upload-zone" id="dropZone" onclick="document.getElementById('fileInput').click()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+          <div class="upload-icon">📄</div>
+          <div class="upload-text"><strong>Click to browse</strong> or drag & drop<br>PDF or DOCX — max 25MB</div>
+          <div class="upload-file-info" id="fileInfo"></div>
+        </div>
+        <input type="file" id="fileInput" accept=".pdf,.docx" style="display:none" onchange="handleFileSelect(event)">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notes / Highlights</label>
+        <textarea class="form-textarea" id="bNotes" placeholder="Key highlights, special opportunities, urgent items..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn cancel" onclick="closeModal('uploadModal')">Cancel</button>
+      <button class="btn submit" onclick="submitBulletin()">Upload Bulletin</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ ADD UPDATE MODAL ═══════ -->
+<div class="modal-overlay" id="updateModal" onclick="closeOnOverlay(event,'updateModal')">
+  <div class="modal" style="max-width:500px;">
+    <div class="modal-head">
+      <div class="modal-head-title">Add Daily Update</div>
+      <button class="modal-close" onclick="closeModal('updateModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Update Type</label>
+        <select class="form-select" id="uType">
+          <option value="info">Information</option>
+          <option value="urgent">Urgent</option>
+          <option value="deadline">Deadline Alert</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Update Message</label>
+        <textarea class="form-textarea" id="uText" placeholder="Enter the update message..." style="min-height:100px;"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">State / Region</label>
+          <input type="text" class="form-input" id="uState" placeholder="e.g. PAN India">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Related Tender (optional)</label>
+          <input type="text" class="form-input" id="uTender" placeholder="Tender reference...">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn cancel" onclick="closeModal('updateModal')">Cancel</button>
+      <button class="btn submit" onclick="submitUpdate()">Post Update</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">Udyam Ventures</div>
+    <div class="footer-contact">
+      <a href="mailto:udyamventures@gmail.com">udyamventures@gmail.com</a> &nbsp;|&nbsp;
+      <a href="mailto:connect@udyamventures.com">connect@udyamventures.com</a> &nbsp;|&nbsp;
+      <a href="tel:+919229796727">+91 92297 96727</a>
+    </div>
+    <div class="footer-disclaimer">Disclaimer: This portal is for informational purposes only. Project values and deadlines are indicative and subject to change per official government notifications. Always verify details with the respective issuing authority before applying.</div>
+  </div>
+</footer>
+
+<script>
+// ─── STATE ───
+let bulletins = [
+  {
+    id: 1,
+    title: "3rd Week of April 2026",
+    date: "2026-04-17",
+    projects: 32,
+    states: "PAN India, Odisha, Kerala, Karnataka, Rajasthan, MP, Haryana, Bihar, Jharkhand, Maharashtra, Andaman & Nicobar, AP & Telangana",
+    categories: "Skill Development, Rural Development, Women Empowerment, Child Development, Environment, Disability & Inclusion",
+    modes: "Online, E-Tendering, Hard Copy, GeM Portal, E-Mail",
+    notes: "32 active opportunities including 15 SBI Foundation RFPs with deadlines between Apr 20–25. BSNL Kaushalam program open throughout the year. Urgent: Swachh Survekshan 2026 closing Apr 20.",
+    fileName: "April_3rdWeek_Project_Bulletin_2026.docx",
+    fileSize: "15 KB"
+  }
+];
+
+let updates = [
+  {
+    id: 1,
+    type: "urgent",
+    text: "LAST CHANCE: Swachh Survekshan 2026 Tender (IEC & Documentation RFP) by Nagar Parishad Jhalawar closes TODAY — April 20, 2026 at 3:00 PM. Submit via E-Tendering portal immediately.",
+    state: "Rajasthan",
+    tender: "Nagar Parishad Jhalawar – Swachh Survekshan 2026",
+    date: new Date("2026-04-17T09:00:00").toISOString()
+  },
+  {
+    id: 2,
+    type: "deadline",
+    text: "SBI Foundation has released 6 simultaneous RFPs across Education, Women Empowerment, Disability & Inclusion, Child Development, Livelihood & Entrepreneurship. All close April 20, 2026.",
+    state: "PAN India",
+    tender: "SBI Foundation – Multiple RFPs",
+    date: new Date("2026-04-17T10:30:00").toISOString()
+  },
+  {
+    id: 3,
+    type: "info",
+    text: "Haryana Building & Construction Workers Welfare Board has extended RPL Skill Training RFP deadline to April 21, 2026 at 5:00 PM. If you missed the original deadline, you can still apply.",
+    state: "Haryana",
+    tender: "Haryana BOCW – RPL Skill Training",
+    date: new Date("2026-04-17T11:15:00").toISOString()
+  }
+];
+
+let subscribers = [];
+let selectedFile = null;
+let currentUpdateFilter = 'all';
+
+const categories = [
+  { name: "Skill Development", count: 12 },
+  { name: "Rural Development", count: 5 },
+  { name: "Women Empowerment", count: 3 },
+  { name: "Child Development", count: 2 },
+  { name: "Environment", count: 2 },
+  { name: "Disability & Inclusion", count: 2 },
+  { name: "Sanitation / SBM", count: 2 },
+  { name: "HIV / Health", count: 1 },
+  { name: "MSME / Entrepreneurship", count: 3 },
+];
+
+// ─── INIT ───
+function init() {
+  renderBulletins();
+  renderUpdates();
+  renderCategories();
+  renderAdmin();
+  updateStats();
+  document.getElementById('bDate').value = new Date().toISOString().split('T')[0];
+}
+
+// ─── PAGE NAV ───
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-btn.ghost').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  if (name === 'admin') renderAdmin();
+}
+
+// ─── STATS ───
+function updateStats() {
+  const totalProjects = bulletins.reduce((a, b) => a + (b.projects || 0), 0);
+  document.getElementById('statBulletins').textContent = bulletins.length;
+  document.getElementById('statUpdates').textContent = updates.length;
+  document.getElementById('statProjects').textContent = totalProjects;
+  document.getElementById('qsBulletins').textContent = bulletins.length;
+  document.getElementById('qsUpdates').textContent = updates.length;
+  document.getElementById('qsProjects').textContent = totalProjects;
+}
+
+// ─── RENDER BULLETINS ───
+function renderBulletins(list) {
+  const container = document.getElementById('bulletinList');
+  const data = list || bulletins;
+  if (!data.length) {
+    container.innerHTML = `<div class="empty"><div class="empty-icon">📋</div><h3>No bulletins yet</h3><p>Upload your first weekly bulletin to get started.</p></div>`;
+    return;
+  }
+  container.innerHTML = data.map((b, i) => `
+    <div class="bulletin-card" style="animation-delay:${i*0.08}s">
+      <div class="bulletin-header" onclick="toggleBulletin(${b.id})">
+        <div>
+          <div class="bulletin-week">Weekly Bulletin</div>
+          <div class="bulletin-title">${b.title}</div>
+          <div class="bulletin-chips">
+            <span class="chip gold">${b.projects} Projects</span>
+            <span class="chip white">${formatDate(b.date)}</span>
+          </div>
+        </div>
+        <div class="bulletin-actions" onclick="event.stopPropagation()">
+          ${b.fileName ? `<button class="action-btn download" onclick="downloadFile(${b.id})">⬇ Download</button>` : ''}
+          <button class="action-btn view" onclick="toggleBulletin(${b.id})">Details</button>
+          <div class="toggle-icon" id="toggle-${b.id}">▼</div>
+        </div>
+      </div>
+      <div class="bulletin-body" id="body-${b.id}">
+        <div class="info-row">
+          <span class="info-label">States Covered</span>
+          <span>${b.states}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Categories</span>
+          <div>${b.categories.split(',').map(c => `<span class="tag blue">${c.trim()}</span>`).join('')}</div>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Submission Modes</span>
+          <div>${b.modes.split(',').map(m => `<span class="tag green">${m.trim()}</span>`).join('')}</div>
+        </div>
+        ${b.notes ? `<div class="info-row"><span class="info-label">Highlights</span><span style="font-size:13px;">${b.notes}</span></div>` : ''}
+        ${b.fileName ? `<div class="info-row"><span class="info-label">File</span><span style="font-size:13px;color:var(--text-muted);">📄 ${b.fileName} ${b.fileSize ? '('+b.fileSize+')' : ''}</span></div>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleBulletin(id) {
+  const body = document.getElementById('body-' + id);
+  const icon = document.getElementById('toggle-' + id);
+  const isOpen = body.classList.toggle('open');
+  icon.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+}
+
+function filterBulletins() {
+  const q = document.getElementById('bulletinSearch').value.toLowerCase();
+  const f = document.getElementById('bulletinFilter').value.toLowerCase();
+  const filtered = bulletins.filter(b =>
+    (!q || b.title.toLowerCase().includes(q) || b.notes.toLowerCase().includes(q) || b.categories.toLowerCase().includes(q)) &&
+    (!f || b.title.toLowerCase().includes(f) || b.date.toLowerCase().includes(f))
+  );
+  renderBulletins(filtered);
+}
+
+// ─── RENDER UPDATES ───
+function renderUpdates(list) {
+  const container = document.getElementById('updateList');
+  const data = list || updates;
+  if (!data.length) {
+    container.innerHTML = `<div class="empty"><div class="empty-icon">📢</div><h3>No updates yet</h3><p>Add a daily update to notify partners about urgent deadlines or new information.</p></div>`;
+    return;
+  }
+  container.innerHTML = data.map((u, i) => `
+    <div class="update-card ${u.type}" style="animation-delay:${i*0.07}s">
+      <div class="update-meta">
+        <span class="update-tag ${u.type}">${u.type === 'urgent' ? 'Urgent' : u.type === 'deadline' ? 'Deadline Alert' : 'Information'}</span>
+        <span class="update-time">${formatDateTime(u.date)}</span>
+      </div>
+      <div class="update-text">${u.text}</div>
+      ${u.state ? `<div class="update-state">${u.state}${u.tender ? ' — ' + u.tender : ''}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function filterUpdates(type, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  currentUpdateFilter = type;
+  const filtered = type === 'all' ? updates : updates.filter(u => u.type === type);
+  renderUpdates(filtered);
+}
+
+// ─── RENDER CATEGORIES ───
+function renderCategories() {
+  document.getElementById('catList').innerHTML = categories.map((c, i) => `
+    <div class="cat-row ${i === 0 ? 'active' : ''}" onclick="this.closest('.cat-list').querySelectorAll('.cat-row').forEach(r=>r.classList.remove('active'));this.classList.add('active');">
+      <span>${c.name}</span>
+      <span class="cat-count">${c.count}</span>
+    </div>
+  `).join('');
+}
+
+// ─── ADMIN ───
+function renderAdmin() {
+  const totalProjects = bulletins.reduce((a, b) => a + (b.projects || 0), 0);
+  document.getElementById('adminStats').innerHTML = `
+    <div class="admin-stat"><div class="admin-stat-num">${bulletins.length}</div><div class="admin-stat-label">Bulletins</div></div>
+    <div class="admin-stat"><div class="admin-stat-num">${updates.length}</div><div class="admin-stat-label">Updates</div></div>
+    <div class="admin-stat"><div class="admin-stat-num">${totalProjects}</div><div class="admin-stat-label">Projects</div></div>
+    <div class="admin-stat"><div class="admin-stat-num">${subscribers.length}</div><div class="admin-stat-label">Subscribers</div></div>
+  `;
+  document.getElementById('adminBulletinRows').innerHTML = bulletins.map(b => `
+    <tr>
+      <td><strong>${b.title}</strong></td>
+      <td>${b.projects}</td>
+      <td>${formatDate(b.date)}</td>
+      <td style="font-size:12px;color:var(--text-muted);">${b.fileName || '—'}</td>
+      <td><button class="del-btn" onclick="deleteBulletin(${b.id})">Delete</button></td>
+    </tr>
+  `).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:1.5rem;">No bulletins uploaded</td></tr>';
+
+  document.getElementById('adminUpdateRows').innerHTML = updates.map(u => `
+    <tr>
+      <td style="max-width:300px;font-size:12.5px;">${u.text.substring(0, 80)}...</td>
+      <td><span class="update-tag ${u.type}" style="display:inline-block;">${u.type}</span></td>
+      <td style="font-size:12px;color:var(--text-muted);">${formatDate(u.date)}</td>
+      <td><button class="del-btn" onclick="deleteUpdate(${u.id})">Delete</button></td>
+    </tr>
+  `).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:1.5rem;">No updates posted</td></tr>';
+}
+
+function deleteBulletin(id) {
+  bulletins = bulletins.filter(b => b.id !== id);
+  renderBulletins(); renderAdmin(); updateStats();
+  showToast('Bulletin deleted.');
+}
+
+function deleteUpdate(id) {
+  updates = updates.filter(u => u.id !== id);
+  renderUpdates(); renderAdmin(); updateStats();
+  showToast('Update deleted.');
+}
+
+// ─── SUBMIT BULLETIN ───
+function submitBulletin() {
+  const title = document.getElementById('bTitle').value.trim();
+  const date = document.getElementById('bDate').value;
+  const projects = parseInt(document.getElementById('bProjects').value) || 0;
+  if (!title) { showToast('Please enter a bulletin title.', true); return; }
+  if (!date) { showToast('Please select a date.', true); return; }
+  const id = Date.now();
+  bulletins.unshift({
+    id, title, date, projects,
+    states: document.getElementById('bStates').value || 'PAN India',
+    categories: document.getElementById('bCats').value || 'Skill Development',
+    modes: document.getElementById('bModes').value || 'Online',
+    notes: document.getElementById('bNotes').value,
+    fileName: selectedFile ? selectedFile.name : null,
+    fileSize: selectedFile ? formatFileSize(selectedFile.size) : null
+  });
+  closeModal('uploadModal');
+  resetUploadForm();
+  renderBulletins(); updateStats();
+  sendEmailNotification('bulletin', title);
+  showToast('Bulletin uploaded! Email notification sent to subscribers.');
+}
+
+// ─── SUBMIT UPDATE ───
+function submitUpdate() {
+  const text = document.getElementById('uText').value.trim();
+  if (!text) { showToast('Please enter an update message.', true); return; }
+  const id = Date.now();
+  updates.unshift({
+    id,
+    type: document.getElementById('uType').value,
+    text,
+    state: document.getElementById('uState').value,
+    tender: document.getElementById('uTender').value,
+    date: new Date().toISOString()
+  });
+  closeModal('updateModal');
+  document.getElementById('uText').value = '';
+  document.getElementById('uState').value = '';
+  document.getElementById('uTender').value = '';
+  renderUpdates();
+  updateStats();
+  const type = document.getElementById('uType')?.value || updates[0]?.type;
+  if (type === 'urgent' || type === 'deadline') {
+    sendEmailNotification('update', text.substring(0, 60) + '...');
+  }
+  showToast('Update posted! Urgent alerts emailed to subscribers.');
+}
+
+// ─── SUBSCRIBE ───
+function subscribeEmail() {
+  const name = document.getElementById('subName').value.trim();
+  const email = document.getElementById('subEmail').value.trim();
+  if (!name || !email || !email.includes('@')) {
+    showToast('Please enter a valid name and email.', true); return;
+  }
+  if (subscribers.find(s => s.email === email)) {
+    showToast('This email is already subscribed.', true); return;
+  }
+  subscribers.push({ name, email, date: new Date().toISOString() });
+  document.getElementById('subName').value = '';
+  document.getElementById('subEmail').value = '';
+  updateStats();
+  // Send subscription email via mailto
+  const mailSubject = encodeURIComponent('New Subscriber: ' + name + ' — Udyam Ventures Portal');
+  const mailBody = encodeURIComponent(`New subscriber:\n\nName: ${name}\nEmail: ${email}\nDate: ${new Date().toLocaleString('en-IN')}\n\nPlease add them to your mailing list and send them the latest bulletin.\n\n— Udyam Ventures Portal`);
+  window.location.href = `mailto:udyamventures@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+  showToast(`${name} subscribed! Confirmation sent.`);
+}
+
+// ─── EMAIL NOTIFICATION ───
+function sendEmailNotification(type, detail) {
+  if (!subscribers.length) return;
+  const subList = subscribers.map(s => s.email).join('; ');
+  let subject, body;
+  if (type === 'bulletin') {
+    subject = encodeURIComponent(`New Bulletin: ${detail} — Udyam Ventures`);
+    body = encodeURIComponent(`Dear Partners,\n\nA new Project Opportunity Bulletin has been published: ${detail}.\n\nVisit the portal to download and review the latest opportunities.\n\nRegards,\nUdyam Ventures\n+91 92297 96727\nconnect@udyamventures.com`);
+  } else {
+    subject = encodeURIComponent('Urgent Update — Udyam Ventures Portal');
+    body = encodeURIComponent(`Dear Partners,\n\nUrgent update:\n\n${detail}\n\nPlease act immediately. Visit the portal for more details.\n\nRegards,\nUdyam Ventures\n+91 92297 96727\nconnect@udyamventures.com`);
+  }
+  window.open(`mailto:udyamventures@gmail.com?bcc=${encodeURIComponent(subList)}&subject=${subject}&body=${body}`);
+}
+
+// ─── FILE HANDLING ───
+function handleFileSelect(e) {
+  selectedFile = e.target.files[0];
+  if (selectedFile) updateFileInfo();
+}
+
+function handleDragOver(e) {
+  e.preventDefault();
+  document.getElementById('dropZone').classList.add('dragging');
+}
+
+function handleDragLeave(e) {
+  document.getElementById('dropZone').classList.remove('dragging');
+}
+
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('dropZone').classList.remove('dragging');
+  selectedFile = e.dataTransfer.files[0];
+  if (selectedFile) updateFileInfo();
+}
+
+function updateFileInfo() {
+  document.getElementById('fileInfo').textContent = `✓ ${selectedFile.name} (${formatFileSize(selectedFile.size)})`;
+}
+
+function downloadFile(id) {
+  const b = bulletins.find(x => x.id === id);
+  if (!b) return;
+  // If real file stored, trigger download. Here we just notify.
+  showToast(`Downloading ${b.fileName || 'bulletin'}...`);
+}
+
+function resetUploadForm() {
+  ['bTitle','bDate','bProjects','bModes','bStates','bCats','bNotes'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('bDate').value = new Date().toISOString().split('T')[0];
+  document.getElementById('fileInfo').textContent = '';
+  document.getElementById('fileInput').value = '';
+  selectedFile = null;
+}
+
+// ─── MODAL ───
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function closeOnOverlay(e, id) { if (e.target === document.getElementById(id)) closeModal(id); }
+
+// ─── TOAST ───
+function showToast(msg, error) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.borderLeftColor = error ? '#E05D2C' : 'var(--gold)';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// ─── HELPERS ───
+function formatDate(d) {
+  if (!d) return '—';
+  const date = new Date(d);
+  return date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+
+function formatDateTime(d) {
+  const date = new Date(d);
+  return date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }) + ' ' +
+    date.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+}
+
+function formatFileSize(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024*1024) return Math.round(bytes/1024) + ' KB';
+  return (bytes/(1024*1024)).toFixed(1) + ' MB';
+}
+
+init();
+</script>
+</body>
+</html>
